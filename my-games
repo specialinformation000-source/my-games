@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            text-align: center;
+            font-family: sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        #game-box {
+            background: white;
+            margin: 20px;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        #score-display {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        /* The Button */
+        #clicker-btn {
+            font-size: 5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.1s;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        #clicker-btn:active {
+            transform: scale(0.9);
+        }
+
+        .message {
+            color: #888;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="game-box">
+        <div id="score-display">Sushi: 0</div>
+        
+        <button id="clicker-btn">🍣</button>
+        
+        <p class="message">Tap the sushi to eat!</p>
+    </div>
+
+    <script>
+        // This is the "Brain" of the game
+        let score = 0;
+        const scoreDisplay = document.getElementById('score-display');
+        const clickBtn = document.getElementById('clicker-btn');
+
+        clickBtn.addEventListener('click', () => {
+            score++;
+            scoreDisplay.innerText = "Sushi: " + score;
+            
+            // Add a little fun: Change message at 10 clicks
+            if(score === 10) {
+                document.querySelector('.message').innerText = "You're hungry!";
+            }
+            if(score === 50) {
+                document.querySelector('.message').innerText = "Sushi Master!";
+                document.body.style.backgroundColor = "#ffeaa7";
+            }
+        });
+    </script>
+
+</body>
+</html>
